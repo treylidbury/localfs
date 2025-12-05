@@ -1,0 +1,139 @@
+Local File Server (localfs)
+===========================
+
+A multi-threaded TCP-based file server system that allows clients to perform
+file operations on a centralized storage directory over a network connection.
+
+BUILDING
+--------
+
+To build the project, simply run:
+
+    make
+
+This will compile both the server (`fs_server`) and client (`fs_client`) executables.
+
+To clean build artifacts (object files and executables):
+
+    make clean
+
+To run the test suite:
+
+    make test
+
+RUNNING
+-------
+
+Server
+------
+
+To start the file server:
+
+    ./fs_server
+
+The server will:
+- Listen on port 9090 by default
+- Automatically daemonize (run in background)
+- Create a `./storage` directory if it doesn't exist
+
+To run the server in foreground mode (for debugging):
+
+    ./fs_server --foreground
+
+To see help:
+
+    ./fs_server --help
+
+Client
+------
+
+To connect to the server (same machine):
+
+    ./fs_client
+
+Or specify host and port:
+
+    ./fs_client [host] [port]
+
+Examples:
+    ./fs_client                     # Connects to 127.0.0.1:9090
+    ./fs_client 127.0.0.1 9090      # Same as above (same machine as server)
+    ./fs_client 10.65.255.107 9090  # Connect to remote server (different machine from server)
+
+To see help:
+
+    ./fs_client --help
+
+USAGE
+-----
+
+Once connected, the client provides an interactive prompt. Available commands:
+
+    LIST                    - List all files in storage
+    READ <filename>         - Read and display file contents
+    WRITE <filename>        - Write content to file (type content, end with "EOF")
+    DELETE <filename>       - Delete a file
+    INFO <filename>         - Show file information (size and modification time)
+    HELP                    - Display help message
+    QUIT                    - Disconnect from server
+    SHUTDOWN                - Shutdown the server (admin command)
+
+Commands are case-insensitive.
+
+REQUIREMENTS
+------------
+
+- Linux operating system
+- GCC compiler with C11 support
+- POSIX threads library (pthread)
+- Make build system
+
+TESTING
+-------
+
+The project includes a comprehensive test suite with 46 test cases covering:
+- Core command functionality
+- Error handling
+- Security (path traversal prevention)
+- Concurrent client operations
+- Server shutdown procedures
+
+Run tests with:
+
+    make test
+
+Or directly:
+
+    ./tests/run_tests.sh
+
+PROJECT STRUCTURE
+-----------------
+
+    localfs/
+    ├── README                    - This file
+    ├── Makefile                  - Build configuration
+    ├── fs_server                 - Server executable (after build)
+    ├── fs_client                 - Client executable (after build)
+    ├── src/                      - Source code directory
+    │   ├── server.c              - Server main entry point
+    │   ├── client.c              - Client main entry point
+    │   ├── server_funcs.c        - Server functions
+    │   ├── client_funcs.c        - Client functions
+    │   ├── command.c             - Command parsing
+    │   ├── file_ops.c            - File operations
+    │   └── utils.c               - Utility functions
+    ├── storage/                  - File storage directory (created automatically)
+    ├── tests/                    - Test suite
+    │   └── run_tests.sh          - Test runner script
+    ├── PROJECT_FUNCTIONALITY.md  - Detailed functionality specification
+    ├── PROJECT_GOVERNANCE.md     - Project governance and management
+    └── TEST_PLAN.md              - Comprehensive test plan
+
+DOCUMENTATION
+-------------
+
+See the following documents for more information:
+- PROJECT_FUNCTIONALITY.md - Complete functionality specification
+- PROJECT_GOVERNANCE.md - Project management and development process
+- TEST_PLAN.md - Detailed test plan and test cases
+

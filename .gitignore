@@ -1,0 +1,18 @@
+# Build artifacts
+*.o
+fs_server
+fs_client
+
+# Editor backup files
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Storage directory contents (keep directory structure)
+storage/*
+!storage/.gitkeep
+
+# Test artifacts (if any)
+*.log
+
